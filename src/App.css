@@ -1,0 +1,180 @@
+.page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 32px 16px 24px;
+  background: linear-gradient(180deg, #fff7ed 0%, #ffe8d6 60%, #ffdcc2 100%);
+  text-align: center;
+}
+
+.page-header h1 {
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  color: #7a3e1d;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: #a56b46;
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+}
+
+.page-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  width: 100%;
+}
+
+/* 고양이 무대 */
+.cat-stage {
+  position: relative;
+  width: min(320px, 80vw);
+  display: flex;
+  justify-content: center;
+}
+
+.cat-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.cat-dancer {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 6px 10px rgba(120, 60, 20, 0.25));
+}
+
+/* 컨트롤 UI */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  background: #fff;
+  padding: 16px 24px;
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(122, 62, 29, 0.15);
+}
+
+.toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #ff8c42;
+  color: #fff;
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 12px 24px;
+  border-radius: 999px;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.toggle-btn:hover {
+  background: #ff7a1f;
+  transform: translateY(-2px);
+}
+
+.toggle-btn:active {
+  transform: translateY(0);
+}
+
+.toggle-btn:focus-visible,
+.speed-control input:focus-visible {
+  outline: 3px solid #7a3e1d;
+  outline-offset: 3px;
+}
+
+.speed-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #7a3e1d;
+  font-weight: 500;
+}
+
+.speed-control input[type='range'] {
+  accent-color: #ff8c42;
+  cursor: pointer;
+}
+
+.speed-value {
+  min-width: 2.5em;
+  font-variant-numeric: tabular-nums;
+}
+
+.page-footer {
+  color: #a56b46;
+  font-size: 0.85rem;
+}
+
+/* 반응형 디자인 */
+
+/* 태블릿 */
+@media (max-width: 768px) {
+  .page {
+    padding: 24px 16px 20px;
+    gap: 20px;
+  }
+
+  .controls {
+    padding: 14px 20px;
+    gap: 16px;
+  }
+
+  .toggle-btn {
+    padding: 10px 20px;
+    font-size: 0.95rem;
+  }
+}
+
+/* 모바일 */
+@media (max-width: 480px) {
+  .cat-stage {
+    width: min(240px, 75vw);
+  }
+
+  .controls {
+    flex-direction: column;
+    gap: 14px;
+    border-radius: 24px;
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .speed-control {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* 데스크탑 대형 화면 */
+@media (min-width: 1200px) {
+  .cat-stage {
+    width: 380px;
+  }
+
+  .page-main {
+    gap: 40px;
+  }
+}
+
+/* 터치 디바이스: 버튼 터치 영역 확대 */
+@media (hover: none) and (pointer: coarse) {
+  .toggle-btn {
+    padding: 16px 28px;
+  }
+
+  .speed-control input[type='range'] {
+    height: 28px;
+  }
+}
